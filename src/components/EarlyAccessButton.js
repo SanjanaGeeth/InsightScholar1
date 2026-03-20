@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export default function EarlyAccessButton() {
     const [showModal, setShowModal] = useState(false);
@@ -14,8 +15,8 @@ export default function EarlyAccessButton() {
                 Get Early Access
             </button>
 
-            {/* Early Access Modal */}
-            {showModal && (
+            {/* Early Access Modal - portaled to body to avoid stacking context issues */}
+            {showModal && createPortal(
                 <div style={{
                     position: 'fixed', top: 0, left: 0, width: '100%', height: '100vh',
                     background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(5px)',
@@ -24,7 +25,7 @@ export default function EarlyAccessButton() {
                 }} onClick={(e) => {
                     if (e.target === e.currentTarget) setShowModal(false);
                 }}>
-                    <div className="glass-card fade-in-up" autoFocus tabIndex="-1" style={{
+                    <div style={{
                         position: 'relative', width: '100%', maxWidth: '700px',
                         background: 'white', borderRadius: '16px', padding: '1rem',
                         maxHeight: '90vh', overflowY: 'auto'
@@ -43,7 +44,8 @@ export default function EarlyAccessButton() {
                         </button>
                         <iframe src="https://forms.gle/PPCrc4GJTd3LM2DQA" width="100%" height="600" frameBorder="0" marginHeight="0" marginWidth="0">Loading...</iframe>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </>
     );

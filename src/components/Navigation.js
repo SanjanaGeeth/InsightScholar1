@@ -99,7 +99,7 @@ export default function Navigation() {
                     <Link href="/features" className={pathname === '/features' ? 'active' : ''}>Features</Link>
                     <Link href="/about" className={pathname === '/about' ? 'active' : ''}>About</Link>
                     <Link href="/pricing" className={pathname === '/pricing' ? 'active' : ''}>Pricing</Link>
-
+                    <Link href="/contact" className={pathname === '/contact' ? 'active' : ''}>Contact</Link>
                 </div>
             </div>
 
