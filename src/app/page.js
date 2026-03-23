@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function Home() {
   return (
     <main>
-      <section className="hero relative" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+      <section className="hero relative" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingTop: '8rem' }}>
         <div className="container">
           <h3 className="fade-in-up" style={{ marginBottom: '2rem', letterSpacing: '0.2em' }}>Explainable AI Research Paper Recommendations</h3>
 
