@@ -18,26 +18,23 @@ export default async function Image() {
             // ImageResponse JSX element
             <div
                 style={{
-                    fontSize: 160,
-                    background: '#0a0a0c',
-                    color: '#f0f0f0',
+                    background: '#f2f3ee',
+                    color: '#18202b',
                     width: '100%',
                     height: '100%',
                     display: 'flex',
                     flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '20px solid #1a1a1c',
+                    justifyContent: 'space-between',
+                    padding: '72px 80px',
+                    borderTop: '16px solid #2340c8',
+                    fontFamily: 'serif',
                 }}
             >
-                <div style={{ fontFamily: 'serif', fontStyle: 'italic', marginBottom: '20px' }}>
-                    Is.
+                <div style={{ fontSize: 44, display: 'flex' }}>
+                    Insight<span style={{ fontStyle: 'italic', color: '#2340c8' }}>Scholar</span>
                 </div>
-                <div style={{ fontSize: 60, fontWeight: 300, color: '#888888', letterSpacing: '-0.02em', marginTop: '20px' }}>
-                    InsightScholar
-                </div>
-                <div style={{ fontSize: 32, fontWeight: 300, color: '#4a6fa5', letterSpacing: '0.05em', marginTop: '20px', textTransform: 'uppercase' }}>
-                    AI-Powered Academic Search
+                <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: '-0.02em', maxWidth: 960 }}>
+                    Research papers, recommended with their reasons.
                 </div>
             </div>
         ),
