@@ -2,24 +2,25 @@ import Link from 'next/link';
 
 export default function Footer() {
     return (
-        <footer>
-            <div className="container">
-                <div className="footer-content" style={{ alignItems: 'center' }}>
-                    <div className="logo brand-font" style={{ lineHeight: 1 }}>
-                        InsightScholar
+        <footer className="site-footer">
+            <div className="wrap">
+                <div className="footer-grid">
+                    <div className="footer-brand">
+                        <Link href="/" className="wordmark">
+                            Insight<em>Scholar</em>
+                        </Link>
+                        <p>Research paper recommendations that show their reasoning.</p>
                     </div>
-
-                    <div className="footer-links-container" style={{ display: 'flex', flexDirection: 'row', gap: '2rem', textAlign: 'right', fontFamily: 'var(--font-ui)', flexWrap: 'wrap', justifyContent: 'center' }}>
-                        <Link href="/" className="footer-link">Home</Link>
-                        <Link href="/features" className="footer-link">Features</Link>
-                        <Link href="/about" className="footer-link">About</Link>
-                        <Link href="/pricing" className="footer-link">Pricing</Link>
-                        <Link href="/contact" className="footer-link">Contact</Link>
-                    </div>
+                    <ul className="footer-nav">
+                        <li><Link href="/features">Features</Link></li>
+                        <li><Link href="/about">How it works</Link></li>
+                        <li><Link href="/pricing">Pricing</Link></li>
+                        <li><Link href="/contact">Contact</Link></li>
+                    </ul>
                 </div>
-
-                <div className="footer-text" style={{ maxWidth: '300px', marginTop: '1.5rem' }}>
-                    &copy; 2026 InsightScholar Platform.<br />AI-Powered Academic Search.
+                <div className="footer-base">
+                    <span>&copy; 2026 InsightScholar</span>
+                    <span>Built on ArXiv and OpenAlex open-access data</span>
                 </div>
             </div>
         </footer>

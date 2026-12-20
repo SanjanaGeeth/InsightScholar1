@@ -18,14 +18,14 @@ export default function Icon() {
             <div
                 style={{
                     fontSize: 320,
-                    background: '#0a0a0c', // Dark polar night background
-                    color: '#f0f0f0',      // Stark white text
+                    background: '#2340c8',
+                    color: '#f2f3ee',
                     width: '100%',
                     height: '100%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontFamily: 'serif',   // Standard fallback for Playfair Display
+                    fontFamily: 'serif',
                     fontStyle: 'italic',
                 }}
             >

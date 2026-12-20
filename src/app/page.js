@@ -1,89 +1,141 @@
 import Link from 'next/link';
 
-export default function Home() {
+// Illustrative result shown in the hero. Values are an example of the
+// explanation a researcher sees, not live output.
+const factors = [
+  { name: 'Meaning of your query', note: 'SPECTER embedding similarity', value: 0.41 },
+  { name: 'Shared topic tags', note: 'representation learning, citations', value: 0.22 },
+  { name: 'Citation impact', note: 'widely cited in its field', value: 0.14 },
+  { name: 'Field match', note: 'cs.CL', value: 0.09 },
+  { name: 'Publication age', note: 'published 2020', value: -0.04 },
+];
+
+const MAX = 0.41;
+
+function Specimen() {
   return (
-    <main>
-      <section className="hero relative" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingTop: '8rem' }}>
-        <div className="container">
-          <h3 className="fade-in-up" style={{ marginBottom: '2rem', letterSpacing: '0.2em' }}>Explainable AI Research Paper Recommendations</h3>
-
-          <h1 className="brand-font fade-in-up delay-1" style={{ marginBottom: '2.5rem', maxWidth: '100%', margin: '0 auto 2.5rem auto' }}>
-            The Intelligent <span className="gradient-text">Academic</span> Search Engine.
-          </h1>
-
-          <p className="fade-in-up delay-2 text-secondary" style={{ fontSize: '1.2rem', maxWidth: '100%', margin: '0 auto 4rem auto' }}>
-            Get explainable research paper recommendations combining Deep Transformer Embeddings with Tag-Filtering and transparent AI reasoning. Support your research with context, not just keywords.
-          </p>
-
-          <div className="hero-actions fade-in-up delay-3" style={{ display: 'flex', gap: '2rem', justifyContent: 'center' }}>
-            <Link href="/about" className="btn btn-primary">
-              Explore AI Capabilities
-            </Link>
-            <Link href="/features" className="btn">
-              Discover Architecture
-            </Link>
-          </div>
+    <figure className="specimen-col">
+      <div className="specimen" aria-label="Example of an explained recommendation">
+        <div className="specimen-query">
+          <span>Your query</span>
+          <q>contrastive pretraining for scientific document embeddings</q>
         </div>
 
-        {/* Background visual element */}
-        <div className="fade-in-up delay-3 float-slow" style={{ position: 'absolute', top: '15%', left: '10%', width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%)', filter: 'blur(40px)', zIndex: -1, borderRadius: '50%' }}></div>
-        <div className="fade-in-up delay-2 float-slow" style={{ position: 'absolute', bottom: '20%', right: '5%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(74, 111, 165, 0.05) 0%, transparent 70%)', filter: 'blur(60px)', zIndex: -1, borderRadius: '50%', animationDelay: '-3s' }}></div>
+        <div className="specimen-paper">
+          <h2>SPECTER: Document-level Representation Learning using Citation-informed Transformers</h2>
+          <div className="specimen-score">
+            <strong>0.87</strong>
+            <span>match</span>
+          </div>
+          <p className="byline">Cohan, Feldman, Beltagy, Downey, Weld. ACL 2020</p>
+        </div>
 
-        {/* Scroll indicator */}
-        <div style={{ position: 'absolute', bottom: '40px', left: '50%', transform: 'translateX(-50%)', opacity: 0.5 }}>
-          <div style={{ width: '1px', height: '60px', background: 'var(--text-main)', margin: '0 auto' }}></div>
+        <div className="why">
+          <h3>Why this paper</h3>
+          <ul className="factors">
+            {factors.map((f, i) => {
+              const neg = f.value < 0;
+              // Positive bars use the 75% to the right of zero, negative the 25% to the left.
+              const w = neg ? (Math.abs(f.value) / MAX) * 75 : (f.value / MAX) * 75;
+              return (
+                <li key={f.name} className={`factor${neg ? ' is-negative' : ''}`}>
+                  <span className="factor-name">
+                    {f.name}
+                    <small>{f.note}</small>
+                  </span>
+                  <span className="factor-bar" aria-hidden="true">
+                    <i style={{ '--w': `${w}%`, '--i': i }} />
+                  </span>
+                  <span className="factor-value">
+                    {neg ? '\u2212' : '+'}
+                    {Math.abs(f.value).toFixed(2)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="anchor-rule">
+            <b>In plain terms:</b> recommended because its abstract is about citation-informed embeddings and it
+            sits in the same field as your query.
+          </p>
+        </div>
+      </div>
+      <figcaption className="specimen-caption">Example result. SHAP contributions to the match score, with the anchor rule underneath.</figcaption>
+    </figure>
+  );
+}
+
+const capabilities = [
+  {
+    term: 'Search by meaning',
+    tech: 'SciBERT and SPECTER',
+    body: 'Describe the idea you are chasing in your own words. Models trained on scientific text match it to papers that discuss the same concept, even when they use different vocabulary.',
+  },
+  {
+    term: 'Results in milliseconds',
+    tech: 'FAISS vector index',
+    body: 'Every abstract is stored as a vector, so the closest papers come back almost instantly from thousands of indexed ArXiv and OpenAlex records.',
+  },
+  {
+    term: 'New papers are not left out',
+    tech: 'Hybrid tag and metadata filtering',
+    body: 'Semantic search is combined with tags, authors, venues and dates. Papers published last week can surface before they have any citations.',
+  },
+  {
+    term: 'A reason for every result',
+    tech: 'SHAP and Anchors',
+    body: 'Each recommendation shows which factors raised or lowered its score, plus a one-line rule you can check against the abstract yourself.',
+  },
+];
+
+export default function Home() {
+  return (
+    <main id="main">
+      <div className="wrap">
+        <section className="hero">
+          <div className="hero-copy">
+            <h1 className="display">Research papers, recommended with their reasons.</h1>
+            <p className="lede">
+              InsightScholar finds papers by what your question means, not the keywords it happens to use, then
+              shows you exactly why each one made the list.
+            </p>
+            <div className="actions">
+              <Link href="/contact" className="btn btn-primary">Request early access</Link>
+              <Link href="/about" className="btn">See how it works</Link>
+            </div>
+          </div>
+          <Specimen />
+        </section>
+      </div>
+
+      <section className="band">
+        <div className="wrap">
+          <div className="band-head">
+            <h2>Literature review without the black box.</h2>
+            <p>Four parts work together so the papers you find are relevant, current, and easy to justify to a supervisor or reviewer.</p>
+          </div>
+          <ul className="rows">
+            {capabilities.map((c) => (
+              <li className="row" key={c.term}>
+                <div className="row-term">
+                  <h3>{c.term}</h3>
+                  <span className="label">{c.tech}</span>
+                </div>
+                <div className="row-body">
+                  <p>{c.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-        <div className="container">
-
-          <div className="image-reveal mb-8" style={{ width: '100%', height: '400px', position: 'relative', marginBottom: '8rem' }}>
-            {/* Tech/Network minimal placeholder */}
-            <img
-              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000&auto=format&fit=crop"
-              alt="Cyber network nodes abstract"
-              className="scale-on-hover"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.2) brightness(0.8)' }}
-            />
-          </div>
-
-          <div className="mb-8 fade-in-up md-text-left" style={{ marginBottom: '6rem' }}>
-            <h3 style={{ marginBottom: '1rem' }}>Key Highlights</h3>
-            <h2>Why InsightScholar is the future of literature discovery.</h2>
-          </div>
-
-          <div className="grid-2" style={{ marginBottom: '4rem' }}>
-            <div className="minimal-block fade-in-up delay-1">
-              <h3 style={{ marginBottom: '1rem', color: 'var(--text-main)' }}>Semantic Understanding</h3>
-              <p className="text-secondary" style={{ fontSize: '1.2rem', maxWidth: '700px' }}>Powered by advanced Transformer models like SciBERT and SPECTER to capture the deep conceptual meaning of your specific research queries, ignoring semantic noise.</p>
-            </div>
-
-            <div className="minimal-block fade-in-up delay-2">
-              <h3 style={{ marginBottom: '1rem', color: 'var(--text-main)' }}>Hybrid Retrieval Pipeline</h3>
-              <p className="text-secondary" style={{ fontSize: '1.2rem', maxWidth: '700px' }}>Combines dense semantic representations with Tag and Metadata filtering. This hybrid approach resolves cold-start issues, ensuring new papers and obscure topics aren't missed.</p>
-            </div>
-          </div>
-
-          <div className="image-reveal" style={{ width: '100%', height: '300px', position: 'relative', marginBottom: '4rem' }}>
-            <img
-              src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2000&auto=format&fit=crop"
-              alt="Data streams abstract"
-              className="scale-on-hover"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.2)' }}
-            />
-          </div>
-
-          <div className="grid-2">
-            <div className="minimal-block fade-in-up delay-1">
-              <h3 style={{ marginBottom: '1rem', color: 'var(--text-main)' }}>Fast Vector Search</h3>
-              <p className="text-secondary" style={{ fontSize: '1.2rem', maxWidth: '700px' }}>Utilizing FAISS (Facebook AI Similarity Search) to retrieve the most relevant results from thousands of indexed ArXiv and OpenAlex embeddings in milliseconds.</p>
-            </div>
-
-            <div className="minimal-block fade-in-up delay-2">
-              <h3 style={{ marginBottom: '1rem', color: 'var(--text-main)' }}>Transparent Explanations</h3>
-              <p className="text-secondary" style={{ fontSize: '1.2rem', maxWidth: '700px' }}>Integration of explainable AI methods (SHAP, Anchor-based rules) to help researchers understand exactly why certain papers are recommended, opening the black box to build institutional trust.</p>
-            </div>
+      <section className="closer">
+        <div className="wrap">
+          <h2>Bring your next literature review. We will show our working.</h2>
+          <div className="closer-side">
+            <p>Early access is open to students, researchers and university libraries.</p>
+            <Link href="/contact" className="btn">Request early access</Link>
           </div>
         </div>
       </section>
